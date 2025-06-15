@@ -7,7 +7,6 @@ import { MatToolbar } from '@angular/material/toolbar';
   selector: 'vox-header',
   imports: [
     MatToolbar,
-    MatIcon,
     MatButton
   ],
   templateUrl: './header.html',
