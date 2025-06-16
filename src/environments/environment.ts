@@ -1,3 +1,3 @@
 export const environment = {
-     apiRoot: "/api"
+     apiRoot: "https://vox-assignment-back-end.onrender.com/api"
 };
