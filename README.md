@@ -9,3 +9,12 @@ ng serve
 também é preciso rodar o servidor express para consumir o backend local 
 
 npm run server | irá executar um server express na porta 300
+
+
+## Acessos 
+
+usuário e senha para logar no app: 
+
+user: front-vox
+
+password: angular20
