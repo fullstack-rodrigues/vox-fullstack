@@ -1,7 +1,8 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { Header } from './components/header/header';
 import { Loader } from './components/loader/loader';
+import { Auth } from './services/auth';
 
 @Component({
   selector: 'app-root',
@@ -14,5 +15,7 @@ import { Loader } from './components/loader/loader';
   styleUrl: './app.scss'
 })
 export class App {
-  protected title = 'vox-assignment';
+  authService = inject(Auth);
+
+  isLoggedIn = this.authService.isLoggedIn;
 }
