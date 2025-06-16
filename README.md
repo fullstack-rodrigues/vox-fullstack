@@ -18,3 +18,7 @@ usuário e senha para logar no app:
 user: front-vox
 
 password: angular20
+
+## testes unitarios
+
+ng test --code-coverage
