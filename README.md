@@ -22,3 +22,9 @@ password: angular20
 ## testes unitarios
 
 ng test --code-coverage
+
+## url's publicas
+
+url publica front:  https://vox-assignment.onrender.com
+
+url publica back: https://vox-assignment-back-end.onrender.com
