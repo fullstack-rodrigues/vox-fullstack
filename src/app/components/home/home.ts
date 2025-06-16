@@ -3,11 +3,13 @@ import { CompaniesService } from '../../services/companies';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { Solicitacao } from '../../models/company';
 import { CompaniesList } from '../companies-list/companies-list';
+import { CompanyForm } from '../company-form/company-form';
 
 @Component({
   selector: 'vox-home',
   imports: [
-    CompaniesList
+    CompaniesList,
+    CompanyForm
   ],
   templateUrl: './home.html',
   styleUrl: './home.scss'

@@ -1,0 +1,32 @@
+<form [formGroup]="form">
+    <h2>Cadastro de empresas</h2>
+    <h3>Dados do solicitante</h3>
+    <section>
+        <mat-form-field>
+            <mat-label>Nome</mat-label>
+            <input matInput>
+        </mat-form-field>
+        <mat-form-field>
+            <mat-label>CPF</mat-label>
+            <input matInput>
+        </mat-form-field>
+        <mat-form-field>
+            <mat-label>Data de nascimento</mat-label>
+            <input matInput [matDatepicker]="picker">
+            <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+            <mat-datepicker #picker></mat-datepicker>
+        </mat-form-field>
+    </section>
+    <mat-divider />
+    <h3>Dados da empresa</h3>
+    <section>
+        <mat-form-field>
+            <mat-label>Nome Fantasia</mat-label>
+            <input matInput>
+        </mat-form-field>
+        <mat-form-field>
+            <mat-label>Endereço</mat-label>
+            <input matInput>
+        </mat-form-field>
+    </section>
+</form>

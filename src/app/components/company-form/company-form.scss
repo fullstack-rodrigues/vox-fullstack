@@ -1,0 +1,22 @@
+form {
+    background-color: var(--mat-sys-background);
+    padding: 1rem;
+
+    h3 {
+        color: #fff;
+        font-weight: 400;
+    }
+
+    h2 {
+        color: var(--mat-sys-primary-fixed);
+        text-align: center;
+        font-weight: 400;
+    }
+
+    section {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr 1fr;
+        gap: 15px;
+        padding: 0.5rem;
+    }
+}
