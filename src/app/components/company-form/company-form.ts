@@ -10,6 +10,7 @@ import { CpfMaskDirective } from '../../services/cpf.directive';
 import { Solicitacao } from '../../models/company';
 import { NgxMaskDirective, provideNgxMask } from 'ngx-mask';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'vox-company-form',
@@ -29,6 +30,7 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 export class CompanyForm {
   fb = inject(FormBuilder);
   snackBarService = inject(MatSnackBar);
+  router = inject(Router);
 
   form = this.fb.group({
     nome: ['', Validators.required],
@@ -61,8 +63,13 @@ export class CompanyForm {
     } else {
       this.snackBarService.open(
         'Solicitação cadastrada com sucesso',
-        'Close'
+        'Close', {
+          duration: 1000,
+        }
       )
+      setTimeout(() => {
+        this.router.navigateByUrl('/home')
+      }, 1000)
     }
   }
 }

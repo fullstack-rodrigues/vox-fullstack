@@ -40,7 +40,10 @@ export class Login {
       } catch {
         this.snackBarService.open(
         'Usuário ou senha inválidos',
-        'Close'
+        'Close', {
+          duration: 1000,
+          panelClass: 'error-snackbar'
+        }
       )
       }
     }

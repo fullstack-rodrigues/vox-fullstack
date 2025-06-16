@@ -30,7 +30,10 @@ export class Home {
     } catch (error) {
       this.#snackBarService.open(
         'Erro ao carregar empresas',
-        'Close'
+        'Close', {
+          duration: 1000,
+          panelClass: 'error-snackbar'
+        }
       )
     }
   }
