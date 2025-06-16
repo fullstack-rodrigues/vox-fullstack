@@ -1,5 +1,5 @@
 <section>
-    <form [formGroup]="form" autocomplete="off">
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
         <h2>Vox Tecnologia</h2>
         <mat-form-field>
             <mat-label>User</mat-label>

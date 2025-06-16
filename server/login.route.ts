@@ -10,7 +10,7 @@ export function loginUser(req: Request, res: Response) {
   const userFound = usersResponse.users.find(item => item.user === user);
 
   if (userFound && userFound.password === password) {
-    res.status(200).json(userFound);
+    res.status(200).json({user: userFound.user});
   }
   else {
     res.sendStatus(403);
