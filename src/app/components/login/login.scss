@@ -1,0 +1,28 @@
+section {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+
+    h2 {
+        color: #FFF;
+        text-align: center;
+        font-weight: 400;
+        margin-bottom: 2rem;
+    }
+
+    form {
+        background-color: var(--mat-sys-background);
+        padding: 3rem;
+        border-radius: 15px;
+        display: flex;
+        flex-direction: column;
+        width: 450px;
+
+        button {
+            width: 200px;
+            display: flex;
+            align-self: center;
+        }
+    }
+}

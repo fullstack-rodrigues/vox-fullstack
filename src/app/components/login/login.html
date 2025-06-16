@@ -1,1 +1,14 @@
-<p>login works!</p>
+<section>
+    <form [formGroup]="form" autocomplete="off">
+        <h2>Vox Tecnologia</h2>
+        <mat-form-field>
+            <mat-label>User</mat-label>
+            <input matInput formControlName="user" >
+        </mat-form-field>
+        <mat-form-field>
+            <mat-label>Password</mat-label>
+            <input matInput formControlName="password" type="password">
+        </mat-form-field>
+        <button type="submit" matButton="filled">Login</button>
+    </form>
+</section>
