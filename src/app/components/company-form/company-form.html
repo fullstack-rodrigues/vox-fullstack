@@ -1,18 +1,18 @@
-<form [formGroup]="form">
+<form [formGroup]="form" (ngSubmit)="onSubmit()">
     <h2>Cadastro de empresas</h2>
     <h3>Dados do solicitante</h3>
     <section>
         <mat-form-field>
             <mat-label>Nome</mat-label>
-            <input matInput>
+            <input matInput formControlName="nome">
         </mat-form-field>
         <mat-form-field>
             <mat-label>CPF</mat-label>
-            <input matInput>
+            <input matInput cpfMask formControlName="cpf">
         </mat-form-field>
         <mat-form-field>
             <mat-label>Data de nascimento</mat-label>
-            <input matInput [matDatepicker]="picker">
+            <input matInput [matDatepicker]="picker" formControlName="dataNascimento">
             <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
             <mat-datepicker #picker></mat-datepicker>
         </mat-form-field>
@@ -22,11 +22,12 @@
     <section>
         <mat-form-field>
             <mat-label>Nome Fantasia</mat-label>
-            <input matInput>
+            <input matInput formControlName="nomeFantasia">
         </mat-form-field>
         <mat-form-field>
             <mat-label>Endereço</mat-label>
-            <input matInput>
+            <input matInput formControlName="endereco">
         </mat-form-field>
     </section>
+    <button matButton="filled" type="submit">Cadastrar</button>
 </form>
