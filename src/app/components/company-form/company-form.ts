@@ -7,10 +7,13 @@ import { MatDivider } from '@angular/material/divider';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { CpfMaskDirective } from '../../services/cpf.directive';
+import { Solicitacao } from '../../models/company';
+import { NgxMaskDirective, provideNgxMask } from 'ngx-mask';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
   selector: 'vox-company-form',
-  providers: [provideNativeDateAdapter()],
+  providers: [provideNativeDateAdapter(), provideNgxMask()],
   imports: [
     MatFormFieldModule,
     MatInputModule,
@@ -18,25 +21,48 @@ import { CpfMaskDirective } from '../../services/cpf.directive';
     MatDivider,
     MatDatepickerModule,
     MatButton,
-    CpfMaskDirective
+    NgxMaskDirective
   ],
   templateUrl: './company-form.html',
   styleUrl: './company-form.scss'
 })
 export class CompanyForm {
   fb = inject(FormBuilder);
+  snackBarService = inject(MatSnackBar);
 
   form = this.fb.group({
-    nome: [null, Validators.required],
-    cpf: [null, [Validators.required, Validators.minLength(14)]],
-    dataNascimento: [null, Validators.required],
-    nomeFantasia: [null, Validators.required],
-    endereco: [null, Validators.required],
+    nome: ['', Validators.required],
+    cpf: ['', [Validators.required, Validators.minLength(11)]],
+    dataNascimento: ['', Validators.required],
+    nomeFantasia: ['', Validators.required],
+    endereco: ['', Validators.required],
   });
+
+    constructor() {
+      this.pathFormValue();
+    }
+
+    pathFormValue() {
+      const data = history.state['data'] as Solicitacao;
+      if(data) {
+        this.form.patchValue({
+          nome: data.solicitante.ds_responsavel,
+          cpf: data.solicitante.nu_cpf,
+          dataNascimento: data.solicitante.date_nascimento,
+          nomeFantasia: data.empresa.ds_nome_fantasia,
+          endereco: data.empresa.endereco.ds_municipio,
+        })
+      }
+    }
 
   onSubmit() {
     if(this.form.invalid) {
       this.form.markAllAsDirty();
+    } else {
+      this.snackBarService.open(
+        'Solicitação cadastrada com sucesso',
+        'Close'
+      )
     }
   }
 }

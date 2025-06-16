@@ -9,7 +9,6 @@ import { CompanyForm } from '../company-form/company-form';
   selector: 'vox-home',
   imports: [
     CompaniesList,
-    CompanyForm
   ],
   templateUrl: './home.html',
   styleUrl: './home.scss'
