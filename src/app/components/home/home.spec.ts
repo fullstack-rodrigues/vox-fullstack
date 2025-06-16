@@ -63,6 +63,6 @@ describe('Home', () => {
     await component.loadCompanies();
 
     expect(companiesServiceSpy.getCompanies).toHaveBeenCalled();
-    expect(snackBarSpy.open).toHaveBeenCalledWith('Erro ao carregar empresas', 'Close');
+    expect(snackBarSpy.open).toHaveBeenCalledWith('Erro ao carregar empresas', 'Close', { duration: 1000, panelClass: 'error-snackbar' });
   });
 });

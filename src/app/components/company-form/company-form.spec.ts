@@ -90,7 +90,8 @@ describe('CompanyForm', () => {
     expect(component.form.valid).toBeTrue();
     expect(snackBarSpy.open).toHaveBeenCalledWith(
       'Solicitação cadastrada com sucesso',
-      'Close'
+      'Close',
+      { duration: 1000 }
     );
   });
 });

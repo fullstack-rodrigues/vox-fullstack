@@ -64,6 +64,6 @@ describe('Login', () => {
 
     await component.onSubmit();
 
-    expect(snackBarSpy.open).toHaveBeenCalledWith('Usuário ou senha inválidos', 'Close');
+    expect(snackBarSpy.open).toHaveBeenCalledWith('Usuário ou senha inválidos', 'Close', { duration: 1000, panelClass: 'error-snackbar' });
   });
 });
